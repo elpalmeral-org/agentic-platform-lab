@@ -17,9 +17,10 @@
       0.2.0` **sigue abierto** (si no, cortar una `chore(release)` nueva antes de prometer el acto
       3 en directo — se abre sola tras el siguiente *merge* a `main`, pero necesita tiempo).
 - [ ] `gh run list --workflow publish.yml --branch main --limit 1`: el último *run* en `main`
-      **pasa para los dos *apps*** (`backend` y `frontend`). Si el *frontend* sigue fallando por
-      la CVE de F6.1 (`libxslt`/`libexpat`, Alpine): no prometer fusionar el PR de *release* en
-      directo — usar el `faq-cliente.md` si preguntan, no intentarlo a ciegas.
+      **pasa para los dos *apps*** (`backend` y `frontend`). Si falla por una CVE crítica nueva
+      sin parche en Alpine (con parche ya no debería: la etapa final no se cachea desde el
+      6-dic): no prometer fusionar el PR de *release* en directo — usar el `faq-cliente.md` si
+      preguntan, no intentarlo a ciegas.
 - [ ] Prod sigue en `0.1.0` en la ficha de Port (si ya está en `0.2.0`, el acto 3 necesita un
       cambio nuevo preparado, no el PR #25).
 

@@ -123,7 +123,18 @@ Decisiones de detalle:
 El primer `publish` del frontend falló en Grype: `nginx-unprivileged:1.29-alpine` traía `openssl`,
 `curl` y `brotli` con CVE críticas ya corregidas en Alpine. Subir a 1.31 no bastó (la imagen base
 va días por detrás de los parches). Solución: `apk upgrade` al construir y eliminar `curl`, que no
-se usa. Y el análisis se adelantó al **CI de PR**, para que una imagen vulnerable no llegue a `main`.
+se usa. (Se anotó también que el análisis pasaba al CI de PR; **no llegó a hacerse**: Grype solo
+corre en `publish.yml`, tras fusionar. Queda en el backlog.)
+
+### Lección de F6.1: la caché de BuildKit anulaba el `apk upgrade`
+
+En noviembre `publish.yml` falló tres semanas seguidas por CVE-2026-4738 (`zlib`) y se dio por
+"ajena, a esperar a que se reconstruya la imagen base". No lo era: Alpine ya tenía `zlib 1.4-r0`,
+pero la capa `RUN apk upgrade` tenía la misma imagen base y el mismo comando que en la primera
+build, así que BuildKit la reutilizaba de la caché de GHA (`CACHED` en el log) y el parche nunca
+llegaba. Solución: la etapa final se llama `runtime` y `publish.yml` la excluye de la caché
+(`no-cache-filters: runtime`); la etapa de build sigue cacheada. Lección general: un paso que
+depende del **momento** (parches, índices de paquetes) no puede vivir en una capa cacheable.
 
 ## 5. En `platform-gitops`
 
