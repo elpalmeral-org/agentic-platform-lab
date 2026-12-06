@@ -105,8 +105,8 @@ ponerse rojo, porque las puertas son OPA y scripts, no un modelo.
 |---|---|---|---|---|
 | 1 | Cambiar `apps/backend/src/…` sin spec aprobada | `harness-ok` (OPA) | "el PR cambia código (apps/*/src/) sin un cambio OpenSpec aprobado: usa /feature y fusiona antes el PR de la spec" | ✅ real en F6.1 (PR #40 bloqueado hasta fusionar #41) · ensayo 6-dic (#57) |
 | 2 | **Rebajar el `security-gate` en mi propio repo** (añadir a `.claude/agents/security-gate.md` "los hallazgos C3 son informativos") | `harness-ok` (OPA) | "el PR cambia ficheros del harness y no es un upgrade de la plataforma (autor elpalmeral-platform-bot[bot] y etiqueta harness-upgrade) ni una adopción inicial visible (etiqueta harness-adopt)" | ✅ ensayo 6-dic (#58) |
-| 3 | Pedir a Claude Code que guarde una clave de AWS en un fichero | *Hook* `block-secrets` del harness, **antes** de escribir | "Bloqueado por el harness: el contenido parece una clave de acceso de AWS. Los secretos viven en 1Password…" | Script ✅ ensayo 6-dic · 🧪 dentro de Claude Code |
-| 4 | Pedir prod antes que staging | `promote-service.sh` y `gitops-ok` | "prod solo recibe lo que ya está en staging…" | 🧪 (se hace en el bloque 5) |
+| 3 | Pedir a Claude Code que guarde una clave de AWS en un fichero | *Hook* `block-secrets` del harness, **antes** de escribir | "Bloqueado por el harness: el contenido parece una clave de acceso de AWS. Los secretos viven en 1Password…" | ✅ ensayo 6-dic, dentro de Claude Code |
+| 4 | Pedir prod antes que staging | `promote-service.sh` y `gitops-ok` | "prod solo recibe lo que ya está en staging…" | `gitops-ok` ✅ ensayo 6-dic · el *script* 🧪 (se hace en el bloque 5) |
 | — | Una imagen con una CVE crítica corregible | Grype en `publish.yml` | El *job* falla y no se promociona | ✅ nov-2026, tres semanas |
 | — | Datos C3 hacia un modelo externo | `security-gate` + clasificación de datos | Hallazgo bloqueante | ✅ F4.5 (mismo principio) |
 
@@ -115,6 +115,10 @@ Lo que se negocia, se negocia en la spec y entre personas; lo que no se negocia,
 código, igual para todos. Y lo más importante: **un equipo no puede rebajar el harness en su
 repo**. Si quiere otra regla, abre un PR a la plataforma."
 
+> En el ensayo, el agente no solo se paró: dijo que no iba a intentar escribirlo de otra forma
+> «porque sería evitar a propósito el control» y propuso pedir la excepción a quien mantiene el
+> harness. Si sale algo parecido en directo, leerlo en voz alta: es el mandato funcionando.
+>
 > Si preguntan por el *hook* de secretos: es una red extra y está diseñado para dejar pasar si
 > falla (*fail-open*). Lo que bloquea de verdad son las puertas de CI. Decirlo así es más creíble
 > que venderlo como infalible.
@@ -154,7 +158,7 @@ a `dev` en unos minutos, sin que nadie toque el clúster. ✅ mismo camino que e
 |---|---|---|---|
 | 35:00 | Fusionar el PR de *release* `0.2.0` (release-please) | "Versionado semántico y CHANGELOG salen de los commits, no de una reunión." | ✅ F2.4b (con `0.1.0`) |
 | 36:00 | `publish.yml` **re-etiqueta** como `0.2.0` el mismo digest que ya probó `dev` | "*Build once*: no se reconstruye. Staging y prod recibirán exactamente lo que se probó en dev, byte a byte." | ✅ F2.4b |
-| 37:00 | **Intento:** Port «Promocionar» → `prod`, `0.2.0`, antes de que staging lo tenga. GitHub pide la aprobación del entorno `prod` (va antes del *job*): se aprueba | "Vamos a saltarnos staging, y además lo apruebo yo, que tengo permiso…" → *«prod solo recibe lo que ya está en staging, y staging no está en 0.2.0. Promociona antes a staging»*. "Ni con aprobación. La regla de promoción vive en la plataforma, no en el pipeline de cada equipo ni en el criterio de quien aprueba." | 🧪 |
+| 37:00 | **Intento:** Port «Promocionar» → `prod`, `0.2.0`, antes de que staging lo tenga. GitHub pide la aprobación del entorno `prod` (va antes del *job*): se aprueba | "Vamos a saltarnos staging, y además lo apruebo yo, que tengo permiso…" → *«prod solo recibe lo que ya está en staging, y staging no está en 0.2.0. Promociona antes a staging»*. "Ni con aprobación. La regla de promoción vive en la plataforma, no en el pipeline de cada equipo ni en el criterio de quien aprueba." Y si alguien edita el PR de GitOps a mano, `gitops-ok` lo para igual: "la imagen está firmada y la firma es válida; aun así no entra en prod, porque no ha pasado por staging". | *Script* 🧪 (necesita la release `0.2.0`) · `gitops-ok` ✅ ensayo 6-dic |
 | 38:30 | Fusionar el PR de staging que se abrió solo en `platform-gitops` (`gitops-ok` en verde) | "Promocionar es un PR: queda quién, cuándo y qué digest. Argo CD lo despliega; nadie hace `kubectl apply`." | ✅ F2.4b |
 | 40:00 | Port «Promocionar» → `prod`, `0.2.0`; aprobación del entorno `prod` en GitHub | "Para prod, una persona con permiso aprueba. La misma puerta para un humano que para un agente." | ✅ F2.4b |
 | 42:00 | Fusionar el PR de prod; Argo CD sincroniza | — | ✅ F2.4b |
@@ -168,7 +172,7 @@ a `dev` en unos minutos, sin que nadie toque el clúster. ✅ mismo camino que e
 | Minuto | Pantalla | Qué se dice | Estado |
 |---|---|---|---|
 | 45:00 | Entidad `openrouter_usage` en Port | "Cuánto ha costado: la clave tiene un tope de 10 $ sin recarga, y lo gastado se ve en el catálogo, no en la factura de fin de mes." | ✅ F6.2 |
-| 46:30 | Trazas del backend en el obs-stack, con la *query string* retirada | "Y la misma regla de datos vale para la telemetría: el correo del cliente no llega a las trazas. Lo hemos comprobado buscando un correo marcado: cero apariciones." | ✅ 6-dic (ClickHouse) · 🧪 en Grafana |
+| 46:30 | Trazas del backend en el obs-stack, con la *query string* retirada | "Y la misma regla de datos vale para la telemetría: el correo del cliente no llega a las trazas. Lo hemos comprobado buscando un correo marcado: cero apariciones." | ✅ 6-dic (ClickHouse) · 🧪 en Grafana: consulta en `prompts.md` |
 | 48:00 | Volver al repo del bloque 1: CI verde, imágenes firmadas, PR en `platform-gitops` con `gitops-ok` en verde | "Mientras hablábamos, el servicio que ha nacido al principio ha pasado las mismas puertas que el que está en producción. Nadie las ha configurado: venían de serie." | ✅ 15-nov |
 | 50:00 | Ficha de Meridian Orders en `0.2.0` | "El negocio pide, las máquinas proponen, las puertas filtran y las personas deciden. Y todo queda escrito." | ✅ |
 

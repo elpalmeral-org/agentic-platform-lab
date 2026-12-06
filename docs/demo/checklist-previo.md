@@ -66,9 +66,12 @@
 
 Antes de la primera demo con un cliente, ensayar una vez y anotar la referencia en `guion.md`
 (🧪 → ✅):
-- [ ] *Hook* de secretos **dentro de Claude Code** (bloque 3c, intento 3).
-- [ ] Prod antes que staging desde Port (bloque 5, minuto 37).
-- [ ] Trazas de `orders-dev` en Grafana, no solo en ClickHouse (bloque 6).
+- [x] *Hook* de secretos dentro de Claude Code (bloque 3c, intento 3) · 6-dic.
+- [x] `gitops-ok` con prod distinto de staging · 6-dic, clon local.
+- [ ] Prod antes que staging **desde Port** (bloque 5, minuto 37): solo se puede cuando exista la
+      release `0.2.0`, es decir, en la propia demo o tras cortar una release antes.
+- [ ] Trazas de `orders-dev` en Grafana, no solo en ClickHouse (bloque 6): consulta en
+      `prompts.md`. Desde el Mac, Grafana solo resuelve si el DNS de la VPN va primero.
 - [ ] Un PR real de *upgrade* del harness (bloque 4): cortar una release de `platform-harness` y
       ver que llega el PR a `meridian-orders`.
 
