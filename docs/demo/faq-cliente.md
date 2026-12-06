@@ -4,6 +4,24 @@
 > está aquí y no se sabe la respuesta con un hecho real detrás: "lo compruebo y te lo confirmo" es
 > mejor que improvisar un número.
 
+## Modelo operativo
+
+**"¿Quién mantiene todo esto? ¿No es otro equipo más?"**
+Sí, y es intencionado: un equipo de plataforma que trata la plantilla, el harness, las puertas y
+el catálogo como productos, con versiones y *releases*. Lo que ahorra es que cada equipo de
+producto no tenga que montarlo ni mantenerlo por su cuenta. En la demo, el servicio nuevo nace con
+todo puesto en un minuto.
+
+**"¿Y si un equipo necesita algo distinto (otro lenguaje, otra regla)?"**
+Abre un PR a la plataforma: ampliar el formulario de «Crear servicio» es añadir una opción a una
+lista; cambiar una regla es un PR a `platform-harness` que pasa por su CI y sale en una *release*
+firmada. Lo que no puede hacer es rebajarla solo en su repo: lo vimos en el bloque 3c.
+
+**"¿Cómo se actualiza el harness en 200 repos?"**
+Cada *release* abre un PR de *upgrade* en cada repo, y la plataforma puede subir la versión mínima
+aceptada: los repos que se queden atrás dejan de poder fusionar hasta que se actualicen. El
+mecanismo está construido (F4.4); falta ver un PR de *upgrade* real en el lab.
+
 ## Seguridad
 
 **"¿Los agentes pueden escribir código sin que nadie lo revise?"**
@@ -73,6 +91,12 @@ Real: cada PR, cada firma, cada hallazgo de un *gate* tiene un número de PR aud
 Si algo falla en directo (puede pasar: en noviembre una CVE real bloqueó los despliegues tres
 semanas, y la causa resultó ser nuestra caché de imágenes, no la imagen base), es un hallazgo real
 de una puerta real, no un fallo de guion.
+
+**"¿Qué es lo que todavía NO impedís?"**
+Está en el guion, tabla «Lo que todavía no impedimos»: no hay políticas de admisión en el clúster
+(un administrador podría aplicar algo a mano), Grype solo corre tras fusionar, el motor abierto no
+cierra todavía el ciclo hasta el PR, Bonsai no se ha medido en bucles largos y no hay cuotas por
+namespace. Mejor decirlo antes de que lo encuentren.
 
 **"¿Cuánto tardaría en funcionar esto con nuestros repos reales?"**
 Depende del punto de partida (CI ya existente, catálogo de servicios, política de datos ya

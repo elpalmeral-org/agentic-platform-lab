@@ -40,3 +40,4 @@ decisión, se escribe otra que la sustituye.
 | [0033](0033-f4-7-harness-sync-prueba-humo.md) | F4.7: conectar OpenRouter y Bonsai, publicar los 5 roles, prueba de humo | Aceptada | 2026-11-13 |
 | [0034](0034-f7-kit-de-demo.md) | F7: kit de demo — guion con lo que es real hoy, *reset* sin tocar k3s01 | Aceptada | 2026-11-13 |
 | [0035](0035-golden-path-crear-servicio.md) | Golden path para crear un servicio nuevo | Aceptada | 2026-11-14 |
+| [0036](0036-demo-ciclo-completo.md) | Demo del ciclo completo: seis bloques, servicio nuevo en directo y PR de Dependabot reservados | Aceptada | 2026-12-06 |
