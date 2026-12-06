@@ -28,9 +28,9 @@ flowchart LR
 | F1 | Lab | El clúster se gestiona solo desde `platform-gitops` | ✅ (salvo Kyverno y cuotas ⏸️) |
 | F2 | Lab | Meridian Orders (FastAPI + Angular) se construye, firma y promociona por GitOps | ✅ 27-oct |
 | F3 | Lab | Port refleja repos, despliegues y entornos; *self-service* con Workflows operativo | ✅ 28-oct |
-| F4 | Lab | El harness corporativo es un producto versionado y firmado, agnóstico del modelo: lo consumen los repos (APM) y el gateway UHP | 🟡 diseñada 28-oct |
-| F5 | Lab | Un agente lleva una feature de la petición al PR, a través de UHP, con puertas humanas | ⚪ |
-| F6 | Lab | Cada ejecución de agente es trazable y tiene coste visible en Grafana y en Port | 🟡 F6.2 ✅, F6.1 pendiente de una CVE ajena |
+| F4 | Lab | El harness corporativo es un producto versionado y firmado, agnóstico del modelo: lo consumen los repos (APM) y el gateway UHP | ✅ 13-nov |
+| F5 | Lab | Un agente lleva una feature de la petición al PR, a través de UHP, con puertas humanas | ✅ 13-nov |
+| F6 | Lab | Cada ejecución de agente es trazable y tiene coste visible en Grafana y en Port | ✅ 6-dic |
 | F7 | Demo | Guion de 30-45 min reproducible y *reset* en menos de 10 min | ✅ 13-nov |
 
 ## 2. Fase 0 · Setup (detalle)
@@ -182,14 +182,25 @@ propósito).
 - ✅ 13-nov · **Sin Langfuse**: se reutiliza el obs-stack real de docker01 (ClickHouse + OTel
   Collector + Grafana + Prometheus), ya probado con ai-stack. Langfuse exige su propia
   infraestructura (Postgres/Redis/ClickHouse/S3) y ya se había descartado una vez por ese motivo.
-- 🟡 13-nov · **F6.1** — backend instrumentado con trazas OTel hacia el colector de docker01
+- ✅ 6-dic · **F6.1 cerrado** — backend instrumentado con trazas OTel hacia el colector de docker01
   (`http://192.168.0.6:4317`), con un `server_request_hook` que quita la query string
   (`customer_email`, C3) de las trazas — mismo principio que ya protege el log de acceso y los
   errores de SQLAlchemy. Spec aprobada en OpenSpec (`instrumentar-otel-backend`, amplía
   «Operabilidad» de `orders`), código fusionado y la imagen del backend construida y firmada.
-  **Pendiente de desplegarse a `meridian-dev`**: la promoción está bloqueada por una CVE crítica
-  nueva en la imagen base del frontend (`zlib`, no relacionada), ajena a este cambio — pendiente de
-  reintentar cuando la imagen base se reconstruya en origen.
+  El despliegue a `meridian-dev` quedó bloqueado tres semanas por una CVE crítica de `zlib`
+  (CVE-2026-4738) en la imagen del frontend. **La causa no era ajena**, como se anotó entonces:
+  Alpine ya publicaba `zlib 1.4-r0`, pero la capa `RUN apk upgrade` del `Dockerfile` salía de la
+  caché de BuildKit (`CACHED` en el log) y congelaba los parches en la fecha de la primera build.
+  Arreglo: la etapa final se llama `runtime` y `publish.yml` no la cachea (`no-cache-filters`) —
+  `meridian-orders` #55 y `service-template` #1, para que los servicios nuevos no nazcan igual.
+  De paso apareció un segundo fallo latente: `_promote.yml` seguía llamando a
+  `promote-meridian.sh`, renombrado en el golden path (`platform-gitops` #26) — cualquier
+  promoción (incluida la de prod del acto 3) habría fallado; arreglado en `meridian-orders` #54.
+  **Verificado de verdad**: `publish.yml` en verde, promoción automática (`platform-gitops` #29),
+  pods de `meridian-dev` con los digests de Git, trazas en `otel.otel_traces` de ClickHouse con
+  `environment=dev` y `http.url`/`url.full` sin query string; un correo marcado enviado en
+  `customer_email` aparece **0 veces** en trazas y logs (búsqueda sobre la fila completa, con
+  control positivo).
 - ✅ 13-nov · **F6.2 cerrado** — blueprint `openrouter_usage` en Port + *workflow* programado
   `openrouter-usage.yml` (lee `GET /v1/key`, solo lectura, no gasta el presupuesto). Dos fallos
   reales encontrados al ejecutarlo de verdad (no al diseñarlo): el JSON de la entidad salía en
@@ -332,6 +343,7 @@ Se plantearán **cuando haga falta decidirlas**, no antes.
 | 2026-10-24 | Paso 04: bóveda `agentic-lab`, service account de solo lectura y usuario IAM de Route 53 verificados (✅ ✅ ⛔) · `platform-gitops` preparado (Argo CD 10.10.5, ESO 2.13.0) |
 | 2026-10-24 | Paso 05: Argo CD autogestionado, ESO y `ClusterSecretStore` sanos (incidencia: token con `\n` por `op read` sin `-n`) · PR 1 de TLS preparado · ADR 0010 |
 | 2026-10-25 | PR 1 de TLS fusionado (comodín staging OK) · PR 2 preparado · Kyverno/cuotas aplazados · F2 decidida (ADR 0011-0014) |
+| 2026-12-06 | **F6 cerrado**: F6.1 desplegado y verificado (sin `customer_email` en ClickHouse). La CVE que lo bloqueaba era la caché de BuildKit congelando el `apk upgrade`; y `_promote.yml` llamaba a un script renombrado |
 | 2026-10-26 | F2.1-F2.3: código, CI de PR, release-please y publicación firmada en GHCR (lección: CVE críticas de Alpine en el front) |
 | 2026-10-27 | F2.4a: Meridian Orders en `orders-dev` solo por GitOps (CNPG sano, migración aplicada, API `0.1.0 · dev`) · ADR 0015 |
 | 2026-10-28 | F3.5: tres scorecards en Terraform (todo Gold salvo dev en Silver, por diseño) y ficha del servicio diseñada en la UI e importada (`port_page` beta) |

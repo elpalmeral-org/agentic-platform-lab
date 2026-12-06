@@ -70,8 +70,9 @@ plataforma (harness, puertas, gobierno) no está atada a él.
 
 **"¿Todo esto es real, o es una maqueta para la demo?"**
 Real: cada PR, cada firma, cada hallazgo de un *gate* tiene un número de PR auditable en GitHub.
-Si algo falla en directo (puede pasar: hay una CVE real bloqueando un despliegue mientras se
-escribe esto), es un hallazgo real de una puerta real, no un fallo de guion.
+Si algo falla en directo (puede pasar: en noviembre una CVE real bloqueó los despliegues tres
+semanas, y la causa resultó ser nuestra caché de imágenes, no la imagen base), es un hallazgo real
+de una puerta real, no un fallo de guion.
 
 **"¿Cuánto tardaría en funcionar esto con nuestros repos reales?"**
 Depende del punto de partida (CI ya existente, catálogo de servicios, política de datos ya

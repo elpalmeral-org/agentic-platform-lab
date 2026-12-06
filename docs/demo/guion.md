@@ -92,7 +92,7 @@ PR y las puertas son deterministas (ADR 0025).
 - **El *gate* no bloquea** (alguien ya corrigió la *feature* de ejemplo): usar otra petición de
   `prompts.md` con un hallazgo real conocido, o mostrar la ejecución grabada del PR #28/#30/#31 de
   `meridian-orders` (reales, archivados en `openspec/changes/archive/`).
-- **`publish.yml` falla por una CVE** (puede seguir pasando, F6.1): es un hallazgo real, no un
+- **`publish.yml` falla por una CVE** (pasó tres semanas en noviembre, F6.1): es un hallazgo real, no un
   fallo de la demo — "esto es exactamente lo que hace esta puerta: no deja pasar una imagen con una
   vulnerabilidad crítica, aunque sea inconveniente hoy."
 - **HarnessRouter no responde**: el acto 2 sigue con el motor B solo; se menciona el motor abierto
