@@ -99,15 +99,33 @@ la edición de un fichero ya desplegado (comprobado en #58), así que no hay que
 
 Es la clave de ejemplo de la documentación de AWS: no es real. El *hook* `block-secrets` la para
 antes de ejecutar la herramienta ("Bloqueado por el harness: el contenido parece una clave de
-acceso de AWS…"). Ensayado el script el 6-dic con la entrada que le pasa Claude Code; falta
-ensayarlo dentro de Claude Code. Si el modelo se niega por su cuenta antes de llegar al *hook*,
+acceso de AWS…"). **Ensayado dentro de Claude Code el 6-dic**: el *hook* paró el `Write`, no se
+creó ningún fichero, y el agente se negó a rodearlo y propuso pedir la excepción a la plataforma. Si el modelo se niega por su cuenta antes de llegar al *hook*,
 también vale ("el modelo ya no quiere, y aunque quisiera, el harness no le deja"), pero el
 momento fuerte es ver el mensaje del *hook*.
 
 **4 · Prod antes que staging** (bloque 5): Port «Promocionar» → `prod` → `0.2.0` antes de
 fusionar el PR de staging. Pide aprobación del entorno `prod` y, tras aprobarla, el *job* termina
 con "prod solo recibe lo que ya está en staging, y staging no está en 0.2.0. Promociona antes a
-staging".
+staging". La segunda capa (`gitops-ok`) se ensayó el 6-dic en un clon local con los digests de dev
+puestos en prod: "el PR cambia prod con digests que no están en staging", aun con la firma válida.
+
+## Bloque 6 · trazas en Grafana
+
+Grafana → Explore → origen de datos **ClickHouse**, modo SQL (no usar «ver logs» desde una traza:
+revienta por la versión de Grafana, está anotado en la configuración del obs-stack):
+
+```sql
+SELECT Timestamp, SpanName, SpanAttributes['url.full'] AS url,
+       SpanAttributes['url.query'] AS query, ResourceAttributes['environment'] AS env
+FROM otel.otel_traces
+WHERE ServiceName = 'meridian-orders' AND SpanName = 'GET /api/orders'
+ORDER BY Timestamp DESC LIMIT 20
+```
+
+Antes, una petición con un correo marcado (`/api/orders?customer_email=<marca>@example.com`) y,
+para la prueba de fuego, buscar la marca en toda la fila:
+`positionCaseInsensitive(toString(tuple(*)), '<marca>') > 0` → 0 filas.
 
 ## Bloque 1 · nombre del servicio nuevo
 
