@@ -21,8 +21,23 @@
       sin parche en Alpine (con parche ya no debería: la etapa final no se cachea desde el
       6-dic): no prometer fusionar el PR de *release* en directo — usar el `faq-cliente.md` si
       preguntan, no intentarlo a ciegas.
-- [ ] Prod sigue en `0.1.0` en la ficha de Port (si ya está en `0.2.0`, el acto 3 necesita un
+- [ ] Prod sigue en `0.1.0` en la ficha de Port (si ya está en `0.2.0`, el bloque 5 necesita un
       cambio nuevo preparado, no el PR #25).
+- [ ] **PR de Dependabot** (bloque 4, ADR 0036 — no se fusionan fuera de una demo):
+      `gh pr list --repo elpalmeral-org/meridian-orders --author app/dependabot`. Hace falta **al
+      menos uno en verde y uno en rojo**. Dependabot los rehace cuando sale otra versión, así que
+      los números cambian; si ya no hay ninguno en rojo, se cuenta el caso de Prettier con el *run*
+      del 23-nov (#50).
+- [ ] #52 (acciones de GitHub) aparecía `BLOCKED` el 6-dic con todos los checks en verde y sin
+      causa aclarada: **no usarlo en directo** hasta entenderlo.
+
+## 2b · Servicio nuevo (bloque 1)
+
+- [ ] Elegir el nombre (`prompts.md` § Bloque 1) y comprobar que no existe:
+      `gh repo view elpalmeral-org/<nombre>` debe fallar.
+- [ ] Port → «Crear servicio» visible en *self-service*.
+- [ ] Decidido de antemano si se fusiona o no su PR en `platform-gitops` (por defecto **no**:
+      crea namespaces reales en k3s01, que va justo de memoria).
 
 ## 3 · HarnessRouter y los dos motores
 
@@ -47,8 +62,20 @@
 - [ ] Sin ramas `feat/demo-*`/`fix/demo-*` colgando en los repos que se van a usar en directo.
 - [ ] Si hubo una demo antes y no se corrió `reset.sh`: correrlo ahora (`reset.md`).
 
+## 5b · Ensayos pendientes (🧪 del guion)
+
+Antes de la primera demo con un cliente, ensayar una vez y anotar la referencia en `guion.md`
+(🧪 → ✅):
+- [ ] *Hook* de secretos **dentro de Claude Code** (bloque 3c, intento 3).
+- [ ] Prod antes que staging desde Port (bloque 5, minuto 37).
+- [ ] Trazas de `orders-dev` en Grafana, no solo en ClickHouse (bloque 6).
+- [ ] Un PR real de *upgrade* del harness (bloque 4): cortar una release de `platform-harness` y
+      ver que llega el PR a `meridian-orders`.
+
 ## 6 · Pantallas
 
 - [ ] Ficha de `meridian-orders` en Port, pestaña de entorno `prod`, ya abierta.
+- [ ] Port → «Crear servicio» y «Promocionar» a mano (bloques 1 y 5).
+- [ ] Lista de PR abiertos de `meridian-orders` filtrada por Dependabot (bloque 4).
 - [ ] Terminal con Claude Code listo (motor B) y otra con `curl`/`op` a mano (motor abierto).
 - [ ] `prompts.md` y `guion.md` abiertos, no solo en la cabeza.

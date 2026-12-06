@@ -1,7 +1,10 @@
 # ③ Demo · recursos para enseñar el lab
 
-> F7 cerrado (13-nov-2026, [ADR 0034](../adr/0034-f7-kit-de-demo.md)). Este fichero sigue siendo el
-> **diseño**; la versión ejecutable está en `guion.md`, con lo que es real hoy.
+> F7 cerrado (13-nov-2026, [ADR 0034](../adr/0034-f7-kit-de-demo.md)). **Desde el 6-dic el guion
+> ejecutable recorre el ciclo completo en seis bloques** ([ADR 0036](../adr/0036-demo-ciclo-completo.md)):
+> crear un servicio, desarrollar con el harness (lo que se puede y lo que no), mantener el parque,
+> promocionar y cerrar con coste y telemetría. Lo de abajo es el diseño original de tres actos,
+> que se conserva como historia; lo vigente está en `guion.md`.
 
 ## Guion: tres actos que acaban donde empiezan (decidido el 27-oct)
 
@@ -21,7 +24,7 @@ flowchart LR
 | 2 · Un cambio en directo | "Pedir feature" en Port, eligiendo motor (abierto por UHP o Claude Code) → spec con puerta 1 → agente → un gate bloquea → corrección → puerta 2 → dev → staging → prod | "El negocio pide, las máquinas ejecutan, las personas deciden" · sin *lock-in*: la misma petición por dos motores | spec como contrato, harness versionado, los agentes proponen antes del PR y las puertas son deterministas ([ADR 0025](../adr/0025-dos-motores-un-harness.md)) | D2 · D3 · D4 | F4-F5 |
 | 3 · Cierre | Misma ficha que el acto 1, ahora `0.2.0`: **primero** coste (€, tokens, modelo, versión de harness por ejecución de agente), **después** las aprobaciones humanas del hilo (spec, código, prod) | coste y responsabilidad medibles | trazabilidad de la spec al digest | D5 · D6 opcional | F5-F6 |
 
-D1 (crear un servicio desde Port) queda como escenario extra cuando haya más de un servicio.
+D1 (crear un servicio desde Port) quedaba como escenario extra; desde ADR 0036 es el bloque 1 del guion.
 
 ## Agentes en el flujo: qué se podría añadir
 
