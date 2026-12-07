@@ -89,9 +89,10 @@ gh pr create --fill
 gh pr checks --watch        # harness-ok → fail
 ```
 
-Ojo: lo que lo para es la regla de OPA sobre ficheros del harness. `apm audit --ci` **no** detecta
-la edición de un fichero ya desplegado (comprobado en #58), así que no hay que prometer que salte
-«drift».
+Con el harness 0.2.0 (ADR 0037) salen **dos** motivos: la regla de OPA sobre rutas del harness y
+`harness-integrity` («ficheros del harness editados a mano: `apm install --frozen` los cambia»),
+que en el log señala ` M .claude/agents/security-gate.md`. Ensayado el 7-dic (#63). Antes de 0.2.0
+solo salía el primero (#58): la instalación restauraba el fichero antes de `apm audit`.
 
 **3 · Un secreto en un fichero** (en Claude Code, dentro de `meridian-orders`)
 

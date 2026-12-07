@@ -20,7 +20,9 @@ firmada. Lo que no puede hacer es rebajarla solo en su repo: lo vimos en el bloq
 **"¿Cómo se actualiza el harness en 200 repos?"**
 Cada *release* abre un PR de *upgrade* en cada repo, y la plataforma puede subir la versión mínima
 aceptada: los repos que se queden atrás dejan de poder fusionar hasta que se actualicen. El
-mecanismo está construido (F4.4); falta ver un PR de *upgrade* real en el lab.
+mecanismo está probado en el lab: la release `0.2.0` llegó a `meridian-orders` como PR del bot
+(#62). El primer intento lo paró la propia puerta, porque el pin no coincidía con la release
+firmada: un fallo de la automatización, y la verificación hizo su trabajo.
 
 ## Seguridad
 
