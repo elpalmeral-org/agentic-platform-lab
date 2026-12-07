@@ -140,7 +140,7 @@ esto).
 
 | Minuto | Pantalla | Qué se dice | Estado |
 |---|---|---|---|
-| 30:00 | PR de Dependabot en verde (Python y la imagen de `uv`) | "El mantenimiento también es un consumidor de la plataforma: Dependabot abre PR y pasan las **mismas** puertas, `harness-ok` incluido. Un bot no tiene atajos." | ✅ #51, #53 (6-dic) |
+| 30:00 | PR de Dependabot en verde (Python y la imagen de `uv`) | "El mantenimiento también es un consumidor de la plataforma: Dependabot abre PR y pasan las **mismas** puertas, `harness-ok` incluido. Un bot no tiene atajos." | ✅ #64, #65 (7-dic; sustituyen a #51 y #53) |
 | 31:30 | **PR de Dependabot en rojo** (grupo npm) | "Este no pasa: subir Prettier cambia cómo se formatea una plantilla y `format:check` lo tumba. Una actualización «menor» que habría ensuciado `main` se queda en la puerta." | ✅ #50 (23-nov) |
 | 32:30 | Volver a la tabla «Agentes en el flujo» de `README.md` | "¿Quién lo arregla? Aquí entra un agente bien acotado: **propone** un commit con el formato corregido en la rama del PR, y ese commit vuelve a pasar por todas las puertas. Propone, no decide." | Diseño (no construido) |
 | 33:30 | `harness-upgrade.yml` y `minimum_harness_version` en `pr_gates.rego` | "Lo mismo vale para el harness: cuando la plataforma publica una versión nueva, cada repo recibe su PR de *upgrade*. Y si la plataforma sube la versión mínima, los repos que no se actualicen dejan de poder fusionar. Así se gobiernan 200 repos sin perseguir a 200 equipos." | ✅ 7-dic: `harness-v0.2.0` → PR #62 del bot en verde y fusionado; Port en Gold con 0.2.0. El primer intento (#60) lo paró la firma: el pin apuntaba al tag anotado (arreglado en #61) |
