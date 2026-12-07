@@ -131,8 +131,10 @@ El ARN va como **secreto** (no como variable) para que GitHub lo enmascare en lo
 En Port → **Data sources** → **+ Data source** → **GitHub (Ocean)**:
 
 1. Instalación: **Hosted by Port**, autenticación con la **GitHub App de Port**.
-2. Instala la app en `elpalmeral-org` con **Only select repositories**: `meridian-orders` y
-   `platform-gitops`.
+2. Instala la app en `elpalmeral-org` con **All repositories**. (Al principio se instaló solo en
+   `meridian-orders` y `platform-gitops`; con eso, «Crear servicio» no puede despachar en
+   `agentic-platform-lab`, ni «Pedir feature» o «Promocionar» en un servicio nuevo. Ver
+   [ADR 0038](../adr/0038-golden-path-desde-port.md).)
 3. **Si aparece la opción "Create default resources", desactívala.** La documentación de Port no
    dice en qué pantalla está; lo normal es que salga al volver a Port tras instalar la app, junto a
    *Use Custom Settings*. Si no aparece, sigue: Port creará sus blueprints `github*` y su

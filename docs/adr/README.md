@@ -42,3 +42,4 @@ decisión, se escribe otra que la sustituye.
 | [0035](0035-golden-path-crear-servicio.md) | Golden path para crear un servicio nuevo | Aceptada | 2026-11-14 |
 | [0036](0036-demo-ciclo-completo.md) | Demo del ciclo completo: seis bloques, servicio nuevo en directo y PR de Dependabot reservados | Aceptada | 2026-12-06 |
 | [0037](0037-integridad-ficheros-harness.md) | Integridad de los ficheros del harness: la instalación no puede cambiar el PR | Aceptada | 2026-12-07 |
+| [0038](0038-golden-path-desde-port.md) | Golden path desde Port: acceso de la App, servicios en el catálogo y pin del harness | Aceptada | 2026-12-08 |

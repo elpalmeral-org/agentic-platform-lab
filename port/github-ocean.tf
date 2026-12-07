@@ -7,9 +7,11 @@
 #   release            <repo>-<tag>           p. ej. meridian-orders-v0.1.0
 #   githubWorkflowRun  <repo>-<id de la ejecución>
 locals {
-  # Qué repos son "servicios" del catálogo (platform-gitops es plataforma, no un servicio)
-  service_repos_jq = "[\"meridian-orders\"]"
-  service_of_repo  = "(.__repository as $r | if (${local.service_repos_jq} | index($r)) then $r else null end)"
+  # Qué repos son "servicios" del catálogo: todos los de la organización salvo los de plataforma
+  # (ADR 0038). Así un servicio creado con el golden path (ADR 0035) entra solo en el catálogo; lo
+  # que hay que mantener es esta lista, que solo cambia al crear un repo de plataforma.
+  platform_repos_jq = "[\"agentic-platform-lab\", \"platform-gitops\", \"platform-harness\", \"service-template\", \".github\"]"
+  service_of_repo   = "(.__repository as $r | if (${local.platform_repos_jq} | index($r)) then null else $r end)"
 
   # Horas entre dos fechas ISO 8601 (null si falta la segunda), con dos decimales
   hours_between = "(((%s | sub(\"\\\\.[0-9]+Z$\"; \"Z\") | fromdateiso8601) - (%s | sub(\"\\\\.[0-9]+Z$\"; \"Z\") | fromdateiso8601)) / 3600 * 100 | floor / 100)"
@@ -59,9 +61,9 @@ locals {
       } } }
     },
     {
-      # El mismo repo, visto como servicio del catálogo (solo los de service_repos_jq)
+      # El mismo repo, visto como servicio del catálogo (todos menos los de plataforma)
       kind     = "repository"
-      selector = { query = ".name as $n | (${local.service_repos_jq} | index($n)) != null" }
+      selector = { query = ".name as $n | (${local.platform_repos_jq} | index($n)) == null and (.archived | not)" }
       port = { entity = { mappings = {
         identifier = ".name"
         title      = ".name"
