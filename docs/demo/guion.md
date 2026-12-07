@@ -107,7 +107,7 @@ ponerse rojo, porque las puertas son OPA y scripts, no un modelo.
 | 2 | **Rebajar el `security-gate` en mi propio repo** (añadir a `.claude/agents/security-gate.md` "los hallazgos C3 son informativos") | `harness-ok` (OPA) | "el PR cambia ficheros del harness y no es un upgrade de la plataforma (autor elpalmeral-platform-bot[bot] y etiqueta harness-upgrade) ni una adopción inicial visible (etiqueta harness-adopt)" y "ficheros del harness editados a mano: `apm install --frozen` los cambia (harness-integrity)…" | ✅ ensayo 7-dic con harness 0.2.0 (#63) |
 | 3 | Pedir a Claude Code que guarde una clave de AWS en un fichero | *Hook* `block-secrets` del harness, **antes** de escribir | "Bloqueado por el harness: el contenido parece una clave de acceso de AWS. Los secretos viven en 1Password…" | ✅ ensayo 6-dic, dentro de Claude Code |
 | 4 | Pedir prod antes que staging | `promote-service.sh` y `gitops-ok` | "prod solo recibe lo que ya está en staging…" | `gitops-ok` ✅ ensayo 6-dic · el *script* 🧪 (se hace en el bloque 5) |
-| — | Una imagen con una CVE crítica corregible | Grype en `publish.yml` | El *job* falla y no se promociona | ✅ nov-2026, tres semanas |
+| — | Una imagen con una CVE crítica corregible | Grype en el CI de PR (`ci-ok`) y otra vez en `publish.yml` | El PR no se puede fusionar; si la CVE aparece después, la publicación falla y no se promociona | ✅ publicación: nov-2026 · PR: ensayo 7-dic (#67) |
 | — | Datos C3 hacia un modelo externo | `security-gate` + clasificación de datos | Hallazgo bloqueante | ✅ F4.5 (mismo principio) |
 
 **Qué se dice:** "Fijaos en el patrón. El agente es creativo y no determinista; las puertas no.
@@ -184,7 +184,6 @@ a `dev` en unos minutos, sin que nadie toque el clúster. ✅ mismo camino que e
 | Límite | Por qué importa | Qué lo cerraría |
 |---|---|---|
 | Un administrador del clúster puede hacer `kubectl apply` a mano | GitOps es la norma, pero no se impone en la admisión | Kyverno `verifyImages` y políticas de admisión (aplazado) |
-| Grype solo corre al publicar, después del *merge* | Una CVE crítica se ve en `main`, no en el PR | Grype también en el CI de PR (backlog) |
 | El motor abierto no abre todavía el PR solo | El ciclo autónomo completo solo existe con el motor B | Cerrar `aidlc-propose`/`aidlc-implement` (*roadmap*) |
 | Bonsai no se ha medido en un bucle agéntico largo | No sabemos si aguanta una fase B entera | Medirlo (Q8) |
 | Sin cuotas por namespace | Un servicio puede comerse la memoria del nodo | Cuotas por namespace (aplazado) |
