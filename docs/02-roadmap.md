@@ -345,6 +345,7 @@ Se plantearán **cuando haga falta decidirlas**, no antes.
 | 2026-10-25 | PR 1 de TLS fusionado (comodín staging OK) · PR 2 preparado · Kyverno/cuotas aplazados · F2 decidida (ADR 0011-0014) |
 | 2026-12-06 | **F6 cerrado**: F6.1 desplegado y verificado (sin `customer_email` en ClickHouse). La CVE que lo bloqueaba era la caché de BuildKit congelando el `apk upgrade`; y `_promote.yml` llamaba a un script renombrado |
 | 2026-12-07 | Harness **0.2.0** (ADR 0037): check `harness-integrity` (la instalación restauraba los ficheros editados antes de `apm audit`) y primer PR real de *upgrade* (#62), tras arreglar el pin al tag anotado |
+| 2026-12-07 | Grype también en el CI de PR de `meridian-orders` y `service-template`, con la misma regla que la publicación y sin caché en la etapa `runtime`; ensayo negativo en rojo (#67) |
 | 2026-10-26 | F2.1-F2.3: código, CI de PR, release-please y publicación firmada en GHCR (lección: CVE críticas de Alpine en el front) |
 | 2026-10-27 | F2.4a: Meridian Orders en `orders-dev` solo por GitOps (CNPG sano, migración aplicada, API `0.1.0 · dev`) · ADR 0015 |
 | 2026-10-28 | F3.5: tres scorecards en Terraform (todo Gold salvo dev en Silver, por diseño) y ficha del servicio diseñada en la UI e importada (`port_page` beta) |

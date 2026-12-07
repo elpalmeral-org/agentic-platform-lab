@@ -123,8 +123,10 @@ Decisiones de detalle:
 El primer `publish` del frontend falló en Grype: `nginx-unprivileged:1.29-alpine` traía `openssl`,
 `curl` y `brotli` con CVE críticas ya corregidas en Alpine. Subir a 1.31 no bastó (la imagen base
 va días por detrás de los parches). Solución: `apk upgrade` al construir y eliminar `curl`, que no
-se usa. (Se anotó también que el análisis pasaba al CI de PR; **no llegó a hacerse**: Grype solo
-corre en `publish.yml`, tras fusionar. Queda en el backlog.)
+se usa. (Se anotó también que el análisis pasaba al CI de PR, pero **no se hizo hasta el 7-dic**
+(#66): el job `imagen` de `ci.yml` analiza con la misma regla que `publish.yml` y también
+reconstruye siempre la etapa `runtime`; si no, analizaría parches congelados en la caché. Ensayo
+negativo en #67: una base vieja sin `apk upgrade` pone `ci-ok` en rojo.)
 
 ### Lección de F6.1: la caché de BuildKit anulaba el `apk upgrade`
 
@@ -176,6 +178,6 @@ flowchart LR
 | Setup 06 | GitHub App `elpalmeral-platform-bot`, repo `meridian-orders` vacío, secretos de org | ✅ ([doc](../setup/paso-06-github-app.md)) |
 | F2.1 | Código de la app, tests y Dockerfiles; validado en local | ✅ PR #1 |
 | F2.2 | CI de PR (filtros por ruta), títulos Conventional Commits, release-please, Dependabot | ✅ PR #2 (8/8 checks a la primera) |
-| F2.3 | **Publicación** (reordenado): imágenes en GHCR con SBOM, procedencia, Grype y firma cosign; release = mismo digest | ✅ (imágenes públicas; Grype también en el PR) |
+| F2.3 | **Publicación** (reordenado): imágenes en GHCR con SBOM, procedencia, Grype y firma cosign; release = mismo digest | ✅ (imágenes públicas; Grype también en el PR desde el 7-dic, #66) |
 | F2.4a | **Despliegue en dev**: CloudNativePG, base kustomize, overlay dev por digest, ApplicationSet | ✅ 27-oct · `platform-gitops` #3 |
 | F2.4b | **CD**: PR automático a dev en cada merge, PR a staging en cada release, promoción a prod con aprobación · detalle en [ci-cd.md](ci-cd.md) | ✅ 27-oct · `0.1.0` en los tres entornos |

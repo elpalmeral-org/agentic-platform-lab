@@ -96,7 +96,7 @@ de una puerta real, no un fallo de guion.
 
 **"¿Qué es lo que todavía NO impedís?"**
 Está en el guion, tabla «Lo que todavía no impedimos»: no hay políticas de admisión en el clúster
-(un administrador podría aplicar algo a mano), Grype solo corre tras fusionar, el motor abierto no
+(un administrador podría aplicar algo a mano), el motor abierto no
 cierra todavía el ciclo hasta el PR, Bonsai no se ha medido en bucles largos y no hay cuotas por
 namespace. Mejor decirlo antes de que lo encuentren.
 
