@@ -116,7 +116,9 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           latest_tag="$(gh api repos/elpalmeral-org/platform-harness/releases/latest --jq .tag_name)"
-          sha="$(gh api "repos/elpalmeral-org/platform-harness/git/ref/tags/$latest_tag" --jq .object.sha)"
+          # El commit, no el ref: los tags harness-vX.Y.Z son anotados y git/ref/tags devuelve el
+          # SHA del objeto tag, que no coincide con el de manifest.json (harness-ok en rojo, ADR 0038).
+          sha="$(gh api "repos/elpalmeral-org/platform-harness/commits/$latest_tag" --jq .sha)"
           sed -i -E "s|elpalmeral-org/platform-harness#[0-9a-f]{40} # harness-v[0-9.]+|elpalmeral-org/platform-harness#$sha # $latest_tag|" apm.yml
 
       - name: apm-cli 0.35.0 (pip, aislado con pipx)
